@@ -45,7 +45,7 @@ class ApiService {
   }) async {
     final res = await _client
         .put(
-          Uri.parse('$baseUrl/sync'),
+          Uri.parse('$baseUrl/usage/sync'),
           headers: await _headers(),
           body: jsonEncode({
             'date': date,
@@ -83,7 +83,7 @@ class ApiService {
   Future<bool> ping() async {
     try {
       final res = await _client
-          .get(Uri.parse('$baseUrl/me'), headers: await _headers())
+          .get(Uri.parse('$baseUrl/health'), headers: await _headers())
           .timeout(const Duration(seconds: 6));
       return res.statusCode == 200;
     } catch (_) {
